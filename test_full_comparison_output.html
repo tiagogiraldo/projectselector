@@ -1,0 +1,253 @@
+
+            <style>
+            .cashflow-container {
+                margin: 15px 0;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                overflow-x: auto;
+            }
+            .comparison-container {
+                margin: 20px 0;
+            }
+            .comparison-title {
+                color: #495057 !important;
+                margin-bottom: 25px;
+                font-size: 1.4em;
+                font-weight: 700 !important;
+                text-align: center !important;
+                padding: 15px;
+                background: linear-gradient(135deg, #e8f5e8 0%, #f0f8ff 100%) !important;
+                border-radius: 12px;
+                border-left: 5px solid #28a745 !important;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            }
+            .alternative-section {
+                margin-bottom: 35px;
+                border: 2px solid #dee2e6;
+                border-radius: 12px;
+                padding: 20px;
+                background-color: #f8f9fa;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                transition: all 0.3s ease;
+            }
+            .alternative-section:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            }
+            .recommended-alternative {
+                border-color: #28a745;
+                background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
+                box-shadow: 0 4px 16px rgba(40, 167, 69, 0.2);
+            }
+            .alternative-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid #dee2e6;
+            }
+            .alternative-title {
+                color: #495057 !important;
+                font-size: 1.2em;
+                font-weight: 700 !important;
+                margin: 0 !important;
+            }
+            .recommended-badge {
+                background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+                color: white;
+                padding: 6px 16px;
+                border-radius: 25px;
+                font-size: 0.85em;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                box-shadow: 0 2px 6px rgba(40, 167, 69, 0.3);
+            }
+            .cashflow-table-wrapper {
+                overflow-x: auto;
+                margin: 10px 0;
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            }
+            .cashflow-table {
+                width: 100%;
+                min-width: 600px;
+                border-collapse: collapse;
+                background-color: white;
+            }
+            .cashflow-table th, .cashflow-table td {
+                border: 1px solid #dee2e6;
+                padding: 12px 16px;
+                text-align: right;
+                white-space: nowrap;
+            }
+            .cashflow-table th {
+                background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+                font-weight: 600 !important;
+                text-align: center !important;
+                color: #495057 !important;
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                border: 1px solid #dee2e6 !important;
+                padding: 12px 16px !important;
+            }
+            .cashflow-table .period-col {
+                text-align: center;
+                font-weight: bold;
+                background-color: #f1f3f4;
+                min-width: 80px;
+            }
+            .negative-value {
+                color: #dc3545 !important;
+                font-weight: 600 !important;
+            }
+            .positive-value {
+                color: #28a745 !important;
+                font-weight: 600 !important;
+            }
+            .cashflow-table .negative-value {
+                color: #dc3545 !important;
+                font-weight: 600 !important;
+            }
+            .cashflow-table .positive-value {
+                color: #28a745 !important;
+                font-weight: 600 !important;
+            }
+            .cashflow-table td.negative-value {
+                color: #dc3545 !important;
+                font-weight: 600 !important;
+            }
+            .cashflow-table td.positive-value {
+                color: #28a745 !important;
+                font-weight: 600 !important;
+            }
+            .cashflow-table tbody tr:nth-child(even) {
+                background-color: #f8f9fa;
+            }
+            .cashflow-table tbody tr:hover {
+                background-color: #e3f2fd;
+                transform: scale(1.01);
+                transition: all 0.2s ease;
+            }
+            /* Responsive design for mobile devices */
+            @media (max-width: 768px) {
+                .comparison-container {
+                    margin: 15px 0;
+                }
+                .comparison-title {
+                    font-size: 1.2em;
+                    padding: 12px;
+                    margin-bottom: 20px;
+                }
+                .alternative-section {
+                    margin-bottom: 25px;
+                    padding: 15px;
+                }
+                .alternative-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 10px;
+                }
+                .alternative-title {
+                    font-size: 1.1em;
+                }
+                .recommended-badge {
+                    align-self: flex-end;
+                    padding: 4px 12px;
+                    font-size: 0.8em;
+                }
+                .cashflow-table {
+                    font-size: 0.85em;
+                    min-width: 500px;
+                }
+                .cashflow-table th, .cashflow-table td {
+                    padding: 8px 10px;
+                }
+            }
+            @media (max-width: 480px) {
+                .comparison-title {
+                    font-size: 1.1em;
+                    padding: 10px;
+                }
+                .alternative-section {
+                    padding: 12px;
+                    margin-bottom: 20px;
+                }
+                .alternative-title {
+                    font-size: 1em;
+                }
+                .cashflow-table {
+                    font-size: 0.8em;
+                    min-width: 450px;
+                }
+                .cashflow-table th, .cashflow-table td {
+                    padding: 6px 8px;
+                }
+            }
+            /* High contrast mode support */
+            @media (prefers-contrast: high) {
+                .negative-value {
+                    color: #b71c1c;
+                    font-weight: 700;
+                }
+                .positive-value {
+                    color: #1b5e20;
+                    font-weight: 700;
+                }
+                .cashflow-table th, .cashflow-table td {
+                    border: 2px solid #333;
+                }
+                .recommended-alternative {
+                    border-color: #1b5e20;
+                    border-width: 3px;
+                }
+            }
+            /* Print styles */
+            @media print {
+                .alternative-section {
+                    break-inside: avoid;
+                    margin-bottom: 20px;
+                }
+                .cashflow-table {
+                    font-size: 0.8em;
+                }
+                .comparison-title, .alternative-title {
+                    background: none;
+                    border: 1px solid #333;
+                }
+                .recommended-badge {
+                    background: #333;
+                    color: white;
+                }
+            }
+            /* Enhanced color CSS for comparison tables */
+            .cashflow-table td.negative-value,
+            .cashflow-table .negative-value,
+            .negative-value,
+            td.negative-value {
+                color: #dc3545 !important;
+                font-weight: 600 !important;
+                background-color: #fff5f5 !important;
+                text-shadow: none !important;
+            }
+            .cashflow-table td.positive-value,
+            .cashflow-table .positive-value,
+            .positive-value,
+            td.positive-value {
+                color: #28a745 !important;
+                font-weight: 600 !important;
+                background-color: #f0fff4 !important;
+                text-shadow: none !important;
+            }
+            .cashflow-table td {
+                color: #212529 !important;
+                background-color: white !important;
+            }
+            .cashflow-table td.period-col {
+                color: #495057 !important;
+                background-color: #f1f3f4 !important;
+                font-weight: bold !important;
+            }
+            </style>
+            <div class="comparison-container"><div class="comparison-title">Investment Alternatives Comparison</div><div class="alternative-section"><div class="alternative-header"><h4 class="alternative-title">Project A</h4></div><div class="cashflow-table-wrapper"><table class="cashflow-table"><thead><tr><th>Period</th><th>Cash Flow</th><th>Present Value</th><th>Cumulative Cash Flow</th><th>Cumulative Present Value</th></tr></thead><tbody><tr><td class="period-col">0</td><td class="negative-value">$-1,200.00</td><td class="negative-value">$-1,200.00</td><td class="negative-value">$-1,200.00</td><td class="negative-value">$-1,200.00</td></tr><tr><td class="period-col">1</td><td class="positive-value">$0.00</td><td class="positive-value">$0.00</td><td class="negative-value">$-1,200.00</td><td class="negative-value">$-1,200.00</td></tr><tr><td class="period-col">2</td><td class="positive-value">$0.00</td><td class="positive-value">$0.00</td><td class="negative-value">$-1,200.00</td><td class="negative-value">$-1,200.00</td></tr><tr><td class="period-col">3</td><td class="positive-value">$3,000.00</td><td class="positive-value">$2,253.94</td><td class="positive-value">$1,800.00</td><td class="positive-value">$1,053.94</td></tr></tbody></table></div></div><div class="alternative-section"><div class="alternative-header"><h4 class="alternative-title">Project B</h4></div><div class="cashflow-table-wrapper"><table class="cashflow-table"><thead><tr><th>Period</th><th>Cash Flow</th><th>Present Value</th><th>Cumulative Cash Flow</th><th>Cumulative Present Value</th></tr></thead><tbody><tr><td class="period-col">0</td><td class="negative-value">$-1,800.00</td><td class="negative-value">$-1,800.00</td><td class="negative-value">$-1,800.00</td><td class="negative-value">$-1,800.00</td></tr><tr><td class="period-col">1</td><td class="positive-value">$600.00</td><td class="positive-value">$545.45</td><td class="negative-value">$-1,200.00</td><td class="negative-value">$-1,254.55</td></tr><tr><td class="period-col">2</td><td class="positive-value">$900.00</td><td class="positive-value">$743.80</td><td class="negative-value">$-300.00</td><td class="negative-value">$-510.74</td></tr><tr><td class="period-col">3</td><td class="positive-value">$1,700.00</td><td class="positive-value">$1,277.24</td><td class="positive-value">$1,400.00</td><td class="positive-value">$766.49</td></tr></tbody></table></div></div><div class="alternative-section"><div class="alternative-header"><h4 class="alternative-title">Project C</h4></div><div class="cashflow-table-wrapper"><table class="cashflow-table"><thead><tr><th>Period</th><th>Cash Flow</th><th>Present Value</th><th>Cumulative Cash Flow</th><th>Cumulative Present Value</th></tr></thead><tbody><tr><td class="period-col">0</td><td class="negative-value">$-1,000.00</td><td class="negative-value">$-1,000.00</td><td class="negative-value">$-1,000.00</td><td class="negative-value">$-1,000.00</td></tr><tr><td class="period-col">1</td><td class="negative-value">$-1,200.00</td><td class="negative-value">$-1,090.91</td><td class="negative-value">$-2,200.00</td><td class="negative-value">$-2,090.91</td></tr><tr><td class="period-col">2</td><td class="positive-value">$900.00</td><td class="positive-value">$743.80</td><td class="negative-value">$-1,300.00</td><td class="negative-value">$-1,347.11</td></tr><tr><td class="period-col">3</td><td class="positive-value">$3,500.00</td><td class="positive-value">$2,629.60</td><td class="positive-value">$2,200.00</td><td class="positive-value">$1,282.49</td></tr></tbody></table></div></div><div class="alternative-section recommended-alternative"><div class="alternative-header"><h4 class="alternative-title">D Xerox machine</h4><span class="recommended-badge">RECOMMENDED</span></div><div class="cashflow-table-wrapper"><table class="cashflow-table"><thead><tr><th>Period</th><th>Cash Flow</th><th>Present Value</th><th>Cumulative Cash Flow</th><th>Cumulative Present Value</th></tr></thead><tbody><tr><td class="period-col">0</td><td class="negative-value">$-81,900.00</td><td class="negative-value">$-81,900.00</td><td class="negative-value">$-81,900.00</td><td class="negative-value">$-81,900.00</td></tr><tr><td class="period-col">1</td><td class="positive-value">$31,000.00</td><td class="positive-value">$28,181.82</td><td class="negative-value">$-50,900.00</td><td class="negative-value">$-53,718.18</td></tr><tr><td class="period-col">2</td><td class="positive-value">$31,000.00</td><td class="positive-value">$25,619.83</td><td class="negative-value">$-19,900.00</td><td class="negative-value">$-28,098.35</td></tr><tr><td class="period-col">3</td><td class="positive-value">$21,000.00</td><td class="positive-value">$15,777.61</td><td class="positive-value">$1,100.00</td><td class="negative-value">$-12,320.74</td></tr><tr><td class="period-col">4</td><td class="positive-value">$47,000.00</td><td class="positive-value">$32,101.63</td><td class="positive-value">$48,100.00</td><td class="positive-value">$19,780.90</td></tr></tbody></table></div></div></div>
